@@ -14,6 +14,7 @@ import { clientTools } from './tools/clients.js';
 import { playlistTools } from './tools/playlists.js';
 import { posterTools } from './tools/posters.js';
 import { systemTools } from './tools/system.js';
+import { logTools } from './tools/logs.js';
 import { libraryManagementTools } from './tools/library-management.js';
 import { sharingTools } from './tools/sharing.js';
 import { smartSearchTools } from './tools/smart-search.js';
@@ -30,6 +31,7 @@ const allTools = [
   ...playlistTools,
   ...posterTools,
   ...systemTools,
+  ...logTools,
   ...libraryManagementTools,
   ...sharingTools,
   ...smartSearchTools,
