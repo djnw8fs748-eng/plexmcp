@@ -75,6 +75,20 @@ export class PlexApiClient {
     }
   }
 
+  // Plex sends its log files as one zip
+  async downloadLogs(): Promise<Buffer> {
+    try {
+      const response = await this.client.get('/diagnostics/logs', {
+        responseType: 'arraybuffer',
+        headers: { Accept: '*/*' },
+        timeout: 60000,
+      });
+      return response.data;
+    } catch (error) {
+      this.handleError(error);
+    }
+  }
+
   // Library Operations
   async getLibrarySections(): Promise<PlexLibrarySection[]> {
     try {

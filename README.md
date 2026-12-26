@@ -19,7 +19,7 @@ A TypeScript-based MCP (Model Context Protocol) server that provides full contro
 | **Posters** | `list_posters`, `get_current_poster`, `set_poster`, `delete_poster`, `upload_poster` | Manage media artwork |
 | **Sharing** | `list_friends`, `get_friend`, `get_shared_servers`, `share_library`, `update_share`, `unshare_library`, `invite_friend` | Manage library sharing |
 | **Tautulli** | `tautulli_activity`, `tautulli_history`, `tautulli_most_watched`, `tautulli_user_stats`, etc. | Advanced statistics |
-| **System** | `get_server_info`, `set_read_only_mode`, `get_mode` | Server status and mode control |
+| **System** | `get_server_info`, `get_server_logs`, `set_read_only_mode`, `get_mode` | Server status, logs and mode control |
 
 ### Read-Only Mode
 
@@ -203,6 +203,7 @@ Once configured, you can interact naturally with Claude:
 - "Get Plex server info"
 - "Enable read-only mode"
 - "What mode is the server in?"
+- "Show me the latest errors in the Plex log"
 
 ## Available Tools
 
@@ -286,6 +287,17 @@ The Plex Watchlist is your personal want-to-watch list, synced via Plex.tv. It r
 | `get_server_info` | Get Plex server information | Yes |
 | `set_read_only_mode` | Toggle read-only mode | N/A |
 | `get_mode` | Get current mode | Yes |
+| `get_server_logs` | Read recent Plex Media Server log lines | Yes |
+
+`get_server_logs` downloads the logs through Plex's own API, so it needs no access to the server's files. Use the server owner's token, as Plex may refuse others. It reads the current log and the one before it, and takes these optional filters:
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `limit` | number | Newest lines to return (default: 100, max: 500) |
+| `level` | string | `verbose`, `debug`, `info`, `warn` or `error`. Returns that level and anything more serious |
+| `text` | string | Only lines containing this text (ignores case) |
+
+Tokens, passwords and API keys are replaced with `[hidden]`. Lines can still contain usernames, IP addresses and file paths, so check them before sharing.
 
 ### Smart Search Tools
 
@@ -378,6 +390,9 @@ npm run build
 
 # Watch mode (auto-rebuild on changes)
 npm run dev
+
+# Run the tests (uses a fake Plex server)
+npm test
 
 # Run directly
 npm start
